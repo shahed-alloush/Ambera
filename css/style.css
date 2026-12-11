@@ -1293,6 +1293,9 @@ header nav .container .collapse .icons .btn3:hover {
   font-size: 15px;
   color: #1A1512;
 }
+.news .container .all .div2 .m1 input::-moz-placeholder {
+  color: #9C8F82;
+}
 .news .container .all .div2 .m1 input::placeholder {
   color: #9C8F82;
 }
@@ -1579,6 +1582,9 @@ footer .container .all .div2 .m2 i {
   font-size: 15px;
   color: #1A1512;
 }
+.result .container .all .div1 .d1 input::-moz-placeholder {
+  color: #9C8F82;
+}
 .result .container .all .div1 .d1 input::placeholder {
   color: #9C8F82;
 }
@@ -1752,7 +1758,9 @@ footer .container .all .div2 .m2 i {
   font-size: 14px;
   color: #1A1512;
   cursor: pointer;
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, #1A1512 50%), linear-gradient(135deg, #1A1512 50%, transparent 50%);
   background-position: calc(100% - 20px) 18px, calc(100% - 15px) 18px;
   background-size: 5px 5px;
@@ -2203,6 +2211,7 @@ footer .container .all .div2 .m2 i {
   align-items: center;
   gap: 10px;
   margin-top: 12px;
+  width: -moz-fit-content;
   width: fit-content;
   animation: fadeUp 0.7s ease 0.16s both;
 }
@@ -3476,6 +3485,10 @@ footer .container .all .div2 .m2 i {
   color: #1A1512;
   text-transform: uppercase;
 }
+.bag .container .all .div2 .d3 input::-moz-placeholder {
+  text-transform: none;
+  color: #9C8F82;
+}
 .bag .container .all .div2 .d3 input::placeholder {
   text-transform: none;
   color: #9C8F82;
@@ -3739,6 +3752,9 @@ footer .container .all .div2 .m2 i {
   font-family: "Cormorant-SemiBold";
   font-size: 34px;
   color: #1A1512;
+}
+.finder .container .all .div1 input::-moz-placeholder {
+  color: #B9AC9E;
 }
 .finder .container .all .div1 input::placeholder {
   color: #B9AC9E;
@@ -4057,6 +4073,9 @@ footer .container .all .div2 .m2 i {
   font-size: 15px;
   color: #1A1512;
   transition: all 0.4s linear;
+}
+.pay .container .all .div1 .step .row1 .field input::-moz-placeholder, .pay .container .all .div1 .step .row1 .field select::-moz-placeholder, .pay .container .all .div1 .step .row1 .field textarea::-moz-placeholder {
+  color: #B9AC9E;
 }
 .pay .container .all .div1 .step .row1 .field input::placeholder,
 .pay .container .all .div1 .step .row1 .field select::placeholder,
@@ -5971,6 +5990,9 @@ footer .container .all .div2 .m2 i {
   color: #1A1512;
   transition: all 0.4s linear;
 }
+.access .container .all .div2 .d2 .field input::-moz-placeholder, .access .container .all .div2 .d2 .field select::-moz-placeholder, .access .container .all .div2 .d2 .field textarea::-moz-placeholder {
+  color: #B9AC9E;
+}
 .access .container .all .div2 .d2 .field input::placeholder,
 .access .container .all .div2 .d2 .field select::placeholder,
 .access .container .all .div2 .d2 .field textarea::placeholder {
@@ -6307,6 +6329,9 @@ footer .container .all .div2 .m2 i {
   font-size: 15px;
   color: #1A1512;
   transition: all 0.4s linear;
+}
+.reach .container .all .div2 .d2 .field input::-moz-placeholder, .reach .container .all .div2 .d2 .field select::-moz-placeholder, .reach .container .all .div2 .d2 .field textarea::-moz-placeholder {
+  color: #B9AC9E;
 }
 .reach .container .all .div2 .d2 .field input::placeholder,
 .reach .container .all .div2 .d2 .field select::placeholder,
@@ -7861,7 +7886,8 @@ body {
   .process .container .all .div2 .m1, .process .container .all .div2 .m2, .process .container .all .div2 .m3, .process .container .all .div2 .m4 {
     display: grid;
     grid-template-columns: 64px 1fr;
-    column-gap: 20px;
+    -moz-column-gap: 20px;
+         column-gap: 20px;
     align-items: center;
     text-align: left;
   }
@@ -8381,6 +8407,9 @@ html[data-theme=dark] .news .container .all .div2 .m1 i {
 html[data-theme=dark] .news .container .all .div2 .m1 input {
   color: #F3EDE4;
 }
+html[data-theme=dark] .news .container .all .div2 .m1 input::-moz-placeholder {
+  color: #A89A8C;
+}
 html[data-theme=dark] .news .container .all .div2 .m1 input::placeholder {
   color: #A89A8C;
 }
@@ -8432,6 +8461,9 @@ html[data-theme=dark] .result .container .all .div1 .d1 i {
 }
 html[data-theme=dark] .result .container .all .div1 .d1 input {
   color: #F3EDE4;
+}
+html[data-theme=dark] .result .container .all .div1 .d1 input::-moz-placeholder {
+  color: #A89A8C;
 }
 html[data-theme=dark] .result .container .all .div1 .d1 input::placeholder {
   color: #A89A8C;
@@ -9001,6 +9033,9 @@ html[data-theme=dark] .bag .container .all .div2 .d3 input {
   border-color: #342B24;
   color: #F3EDE4;
 }
+html[data-theme=dark] .bag .container .all .div2 .d3 input::-moz-placeholder {
+  color: #A89A8C;
+}
 html[data-theme=dark] .bag .container .all .div2 .d3 input::placeholder {
   color: #A89A8C;
 }
@@ -9081,6 +9116,9 @@ html[data-theme=dark] .finder .container .all .div1 i {
 html[data-theme=dark] .finder .container .all .div1 input {
   color: #F3EDE4;
 }
+html[data-theme=dark] .finder .container .all .div1 input::-moz-placeholder {
+  color: #6E6157;
+}
 html[data-theme=dark] .finder .container .all .div1 input::placeholder {
   color: #6E6157;
 }
@@ -9144,6 +9182,9 @@ html[data-theme=dark] .pay .field input, html[data-theme=dark] .pay .field selec
   background-color: #0F0C0A;
   border-color: #342B24;
   color: #F3EDE4;
+}
+html[data-theme=dark] .pay .field input::-moz-placeholder, html[data-theme=dark] .pay .field select::-moz-placeholder, html[data-theme=dark] .pay .field textarea::-moz-placeholder, html[data-theme=dark] .access .field input::-moz-placeholder, html[data-theme=dark] .access .field select::-moz-placeholder, html[data-theme=dark] .access .field textarea::-moz-placeholder, html[data-theme=dark] .reach .field input::-moz-placeholder, html[data-theme=dark] .reach .field select::-moz-placeholder, html[data-theme=dark] .reach .field textarea::-moz-placeholder {
+  color: #6E6157;
 }
 html[data-theme=dark] .pay .field input::placeholder, html[data-theme=dark] .pay .field select::placeholder, html[data-theme=dark] .pay .field textarea::placeholder, html[data-theme=dark] .access .field input::placeholder, html[data-theme=dark] .access .field select::placeholder, html[data-theme=dark] .access .field textarea::placeholder, html[data-theme=dark] .reach .field input::placeholder, html[data-theme=dark] .reach .field select::placeholder, html[data-theme=dark] .reach .field textarea::placeholder {
   color: #6E6157;
@@ -9776,6 +9817,4 @@ html[data-theme=dark] footer {
 }
 html[data-theme=dark] footer .container .all .div1 {
   border-bottom-color: #342B24;
-}
-
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */
