@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300" fill="none">
+  <defs>
+    <linearGradient id="lq5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1C2C0"/><stop offset="1" stop-color="#C27A7E"/>
+    </linearGradient>
+    <linearGradient id="cp5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9A15B"/><stop offset="0.5" stop-color="#F1DDB0"/><stop offset="1" stop-color="#C9A15B"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="288" rx="78" ry="7" fill="#1A1512" opacity="0.12"/>
+  <rect x="76" y="18" width="48" height="52" rx="6" fill="url(#cp5)"/>
+  <rect x="84" y="70" width="32" height="14" fill="#C9A15B"/>
+  <rect x="88" y="84" width="24" height="18" rx="3" fill="#EDE6DC" opacity="0.9"/>
+  <g fill="#FFFFFF" fill-opacity="0.35" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2"><rect x="38" y="100" width="124" height="180" rx="22"/></g>
+  <g fill="url(#lq5)"><rect x="46" y="132" width="108" height="140" rx="15"/></g>
+  <rect x="62" y="178" width="76" height="44" rx="4" fill="#F6F1EA" opacity="0.92"/>
+  <text x="100" y="205" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600" letter-spacing="1.6" fill="#1A1512">AMBERA</text>
+  <rect x="52" y="115" width="8" height="120" rx="4" fill="#FFFFFF" opacity="0.45"/>
+</svg>
