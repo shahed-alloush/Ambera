@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact </title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                try {
+                    var t = localStorage.getItem('theme');
+                    if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                    document.documentElement.setAttribute('data-theme', t);
+                    document.documentElement.setAttribute('data-bs-theme', t);
+                } catch (e) {}
+            })();
+        </script>
+        <link rel="stylesheet" href="css/all.min.css"/>
+        <link rel="stylesheet" href="css/brands.min.css"/>
+        <link rel="stylesheet" href="css/fontawesome.min.css"/>
+        <!--  استدعاء ملف البوتوستراب  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/logo-mark.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <main>
+            <!-- start topbar -->
+            <div class="topbar">
+                <i class="fa-solid fa-truck-fast"></i>
+                <p>Free worldwide shipping on orders over <span>$80</span></p>
+            </div>
+            <!-- end topbar -->
+            <!-- start nav -->
+            <header id="siteHeader">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container">
+                        <a class="navbar-brand" href="index.html">AMBER<span>A</span></a>
+                        <!-- أيقونات الموبايل (تظهر بس بالشاشات الصغيرة) -->
+                        <div class="mobile">
+                            <button type="button" class="btn1 openSearch" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            <button type="button" class="btn btn2" aria-label="Switch to dark mode"><i class="fa-regular fa-moon"></i></button>
+                            <a href="cart.html" class="cart" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="count">2</span></a>
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                        </div>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="index.html">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="shop.html">Shop</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="shop.html#filters">Collections</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="story.html">Our story</a>
+                                </li>
+                            </ul>
+                            <div class="icons">
+                                <button type="button" class="btn btn1 openSearch" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                <a href="wishlist.html" class="btn btn1 wish" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="count empty">0</span></a>
+                                <a href="login.html" class="btn btn1" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+                                <button type="button" class="btn btn2" aria-label="Switch to dark mode"><i class="fa-regular fa-moon"></i></button>
+                                <a href="cart.html" class="btn btn3 cart" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="count">2</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+            <!-- end nav -->
+            <!-- start head -->
+            <section class="head">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <div class="d1">
+                                <a href="index.html">Home</a>
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <p>Contact</p>
+                            </div>
+                            <h1 class="d2">Let's <span class="gold">talk</span></h1>
+                        </div>
+                        <div class="div3">
+                            <p class="a1">We usually reply within a few hours.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end head -->
+            <!-- start reach -->
+            <section class="reach">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <div class="m1 reveal">
+                                <i class="fa-regular fa-envelope"></i>
+                                <div>
+                                    <p class="a1">Email us</p>
+                                    <a href="mailto:hello@ambera.com" class="a2">hello@ambera.com</a>
+                                </div>
+                            </div>
+                            <div class="m2 reveal">
+                                <i class="fa-solid fa-phone"></i>
+                                <div>
+                                    <p class="a1">Call us</p>
+                                    <a href="tel:+15550142290" class="a2">+1 (555) 014-2290</a>
+                                </div>
+                            </div>
+                            <div class="m3 reveal">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <div>
+                                    <p class="a1">Visit our studio</p>
+                                    <p class="a2">12 Amber Street, Old Town</p>
+                                </div>
+                            </div>
+                            <div class="m4 reveal">
+                                <i class="fa-regular fa-clock"></i>
+                                <div>
+                                    <p class="a1">Opening hours</p>
+                                    <p class="a2">Mon – Sat, 9am – 6pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        <form class="div2 reveal" id="contactForm" novalidate>
+                            <p class="d1">Send us a message</p>
+                            <div class="d2">
+                                <div class="field">
+                                    <label for="cName">Name</label>
+                                    <input type="text" id="cName" placeholder="Your name" autocomplete="name">
+                                    <p class="err"></p>
+                                </div>
+                                <div class="field">
+                                    <label for="cEmail">Email</label>
+                                    <input type="email" id="cEmail" placeholder="name@example.com" autocomplete="email">
+                                    <p class="err"></p>
+                                </div>
+                                <div class="field full">
+                                    <label for="cTopic">Topic</label>
+                                    <select id="cTopic">
+                                        <option value="">Choose a topic</option>
+                                        <option>My order</option>
+                                        <option>Finding the right scent</option>
+                                        <option>Returns and exchanges</option>
+                                        <option>Wholesale and gifting</option>
+                                        <option>Something else</option>
+                                    </select>
+                                    <p class="err"></p>
+                                </div>
+                                <div class="field full">
+                                    <label for="cMessage">Message</label>
+                                    <textarea id="cMessage" rows="5" maxlength="500" placeholder="How can we help?"></textarea>
+                                    <p class="count"><span id="cCount">0</span>/500</p>
+                                    <p class="err"></p>
+                                </div>
+                            </div>
+                            <button type="submit" class="d3"><i class="fa-regular fa-paper-plane"></i> Send message</button>
+                            <!-- بعد الإرسال -->
+                            <div class="d4" id="contactDone">
+                                <i class="fa-solid fa-check"></i>
+                                <p class="a1">Message sent</p>
+                                <p class="a2">Thank you! We'll get back to you within a few hours.</p>
+                                <button type="button" id="contactAgain">Send another message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <!-- end reach -->
+            <!-- start faq -->
+            <section class="faq" id="faq">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1 reveal">
+                            <p class="p1">Questions</p>
+                            <p class="p2">Frequently asked</p>
+                            <p class="p3">Can't find what you're looking for? Send us a message and we'll help.</p>
+                        </div>
+                        <div class="div2">
+                            <div class="item open">
+                                <button type="button" class="a1" aria-expanded="true">How long does shipping take? <i class="fa-solid fa-plus"></i></button>
+                                <div class="a2"><p>Standard shipping takes 3 to 7 business days, and express takes 1 to 2. Orders over $80 ship free.</p></div>
+                            </div>
+                            <div class="item">
+                                <button type="button" class="a1" aria-expanded="false">Can I return a perfume? <i class="fa-solid fa-plus"></i></button>
+                                <div class="a2"><p>Yes. Unopened bottles can be returned within 30 days for a full refund. Opened bottles can be exchanged for another scent.</p></div>
+                            </div>
+                            <div class="item">
+                                <button type="button" class="a1" aria-expanded="false">How long does the scent last? <i class="fa-solid fa-plus"></i></button>
+                                <div class="a2"><p>Our fragrances are extrait de parfum, the strongest concentration. Most last 8 to 12 hours on skin and longer on clothes.</p></div>
+                            </div>
+                            <div class="item">
+                                <button type="button" class="a1" aria-expanded="false">Do you offer samples? <i class="fa-solid fa-plus"></i></button>
+                                <div class="a2"><p>Every order includes two free samples, so you can discover a new favourite before buying a full bottle.</p></div>
+                            </div>
+                            <div class="item">
+                                <button type="button" class="a1" aria-expanded="false">Can I add a gift message? <i class="fa-solid fa-plus"></i></button>
+                                <div class="a2"><p>Of course. Choose free gift wrap in your cart and we'll include a handwritten card with your message.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end faq -->
+
+            <!-- start finder -->
+            <div class="finder" id="finder" aria-hidden="true">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="finderInput" placeholder="Search a scent, a note or a family" aria-label="Search perfumes" autocomplete="off">
+                            <button type="button" class="close" id="finderClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="div2" id="finderPopular">
+                            <p class="p1">Popular searches</p>
+                            <div class="a1">
+                                <button type="button">Oud</button>
+                                <button type="button">Rose</button>
+                                <button type="button">Vanilla</button>
+                                <button type="button">Amber</button>
+                                <button type="button">Fresh</button>
+                            </div>
+                        </div>
+                        <div class="div3" id="finderResults"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- end finder -->
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <div class="m1">
+                                <a href="index.html" class="p0">AMBER<span>A</span></a>
+                                <p class="p1">Luxury fragrances handcrafted in small batches, made to be remembered.</p>
+                                <div class="p2">
+                                    <a href="https://instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="https://facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                    <a href="https://tiktok.com/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                                    <a href="https://pinterest.com/" target="_blank" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                                </div>
+                            </div>
+                            <div class="m2">
+                                <div class="p1">
+                                    <p class="s1">Shop</p>
+                                    <a href="shop.html">All perfumes</a>
+                                    <a href="shop.html?for=her">For her</a>
+                                    <a href="shop.html?for=him">For him</a>
+                                    <a href="shop.html">Gift sets</a>
+                                </div>
+                                <div class="p2">
+                                    <p class="s1">Ambera</p>
+                                    <a href="story.html">Our story</a>
+                                    <a href="story.html#process">Journal</a>
+                                    <a href="contact.html">Stores</a>
+                                    <a href="contact.html">Careers</a>
+                                </div>
+                                <div class="p3">
+                                    <p class="s1">Help</p>
+                                    <a href="contact.html">Contact us</a>
+                                    <a href="contact.html#faq">Shipping</a>
+                                    <a href="contact.html#faq">Returns</a>
+                                    <a href="contact.html#faq">FAQ</a>
+                                </div>
+                                <div class="p4">
+                                    <p class="s1">Contact</p>
+                                    <a href="mailto:hello@ambera.com">hello@ambera.com</a>
+                                    <a href="tel:+15550142290">+1 (555) 014-2290</a>
+                                    <p>Mon – Sat, 9am – 6pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="div2">
+                            <p class="m1">&copy; <span id="year">2026</span> Ambera. All rights reserved.</p>
+                            <div class="m2">
+                                <i class="fa-brands fa-cc-visa"></i>
+                                <i class="fa-brands fa-cc-mastercard"></i>
+                                <i class="fa-brands fa-cc-paypal"></i>
+                                <i class="fa-brands fa-cc-apple-pay"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+
+
+
+
+        <!-- ملف الجافا سكريبت الأساسي للموقع -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 للأجزاء التفاعلية مثل القوائم والنوافذ -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- بيانات المنتجات -->
+        <script src="js/products.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+    </body>
+</html>
