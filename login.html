@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sign in </title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                try {
+                    var t = localStorage.getItem('theme');
+                    if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                    document.documentElement.setAttribute('data-theme', t);
+                    document.documentElement.setAttribute('data-bs-theme', t);
+                } catch (e) {}
+            })();
+        </script>
+        <link rel="stylesheet" href="css/all.min.css"/>
+        <link rel="stylesheet" href="css/brands.min.css"/>
+        <link rel="stylesheet" href="css/fontawesome.min.css"/>
+        <!--  استدعاء ملف البوتوستراب  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/logo-mark.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <main>
+            <!-- start topbar -->
+            <div class="topbar">
+                <i class="fa-solid fa-truck-fast"></i>
+                <p>Free worldwide shipping on orders over <span>$80</span></p>
+            </div>
+            <!-- end topbar -->
+            <!-- start nav -->
+            <header id="siteHeader">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container">
+                        <a class="navbar-brand" href="index.html">AMBER<span>A</span></a>
+                        <!-- أيقونات الموبايل (تظهر بس بالشاشات الصغيرة) -->
+                        <div class="mobile">
+                            <button type="button" class="btn1 openSearch" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            <button type="button" class="btn btn2" aria-label="Switch to dark mode"><i class="fa-regular fa-moon"></i></button>
+                            <a href="cart.html" class="cart" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="count">2</span></a>
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                        </div>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="index.html">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="shop.html">Shop</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="shop.html#filters">Collections</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="story.html">Our story</a>
+                                </li>
+                            </ul>
+                            <div class="icons">
+                                <button type="button" class="btn btn1 openSearch" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                <a href="wishlist.html" class="btn btn1 wish" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="count empty">0</span></a>
+                                <a href="login.html" class="btn btn1" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+                                <button type="button" class="btn btn2" aria-label="Switch to dark mode"><i class="fa-regular fa-moon"></i></button>
+                                <a href="cart.html" class="btn btn3 cart" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="count">2</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+            <!-- end nav -->
+            <!-- start access -->
+            <section class="access">
+                <div class="container">
+                    <div class="all">
+                        <!-- الجهة الفنية -->
+                        <div class="div1">
+                            <canvas class="mist" id="accessMist"></canvas>
+                            <div class="d1"></div>
+                            <img src="image/bottle-noir.svg" alt="" class="i1">
+                            <img src="image/bottle-amber-round.svg" alt="" class="i2">
+                            <div class="d2">
+                                <p class="a1">Welcome to <span>Ambera</span></p>
+                                <p class="a2">Save your favourite scents, track your orders and get early access to new collections.</p>
+                            </div>
+                        </div>
+                        <!-- الفورم -->
+                        <div class="div2">
+                            <div class="d1" role="tablist">
+                                <button type="button" class="active" data-tab="login" role="tab" aria-selected="true">Sign in</button>
+                                <button type="button" data-tab="register" role="tab" aria-selected="false">Create account</button>
+                                <span class="bar"></span>
+                            </div>
+                            <!-- تسجيل الدخول -->
+                            <form class="d2 show" id="loginForm" data-form="login" novalidate>
+                                <p class="a1">Good to see you again</p>
+                                <p class="a2">Sign in to your account to continue.</p>
+                                <div class="field">
+                                    <label for="lEmail">Email</label>
+                                    <input type="email" id="lEmail" placeholder="name@example.com" autocomplete="email">
+                                    <p class="err"></p>
+                                </div>
+                                <div class="field">
+                                    <label for="lPass">Password</label>
+                                    <div class="pass">
+                                        <input type="password" id="lPass" placeholder="Your password" autocomplete="current-password">
+                                        <button type="button" class="eye" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                                    </div>
+                                    <p class="err"></p>
+                                </div>
+                                <div class="a3">
+                                    <label class="check"><input type="checkbox"><span class="box"></span> Remember me</label>
+                                    <a href="contact.html">Forgot password?</a>
+                                </div>
+                                <button type="submit" class="a4"><i class="fa-solid fa-right-to-bracket"></i> Sign in</button>
+                                <p class="msg" aria-live="polite"></p>
+                            </form>
+                            <!-- حساب جديد -->
+                            <form class="d2" id="registerForm" data-form="register" novalidate>
+                                <p class="a1">Join Ambera</p>
+                                <p class="a2">Create an account and get 10% off your first order.</p>
+                                <div class="field">
+                                    <label for="rName">Full name</label>
+                                    <input type="text" id="rName" placeholder="Lina Haddad" autocomplete="name">
+                                    <p class="err"></p>
+                                </div>
+                                <div class="field">
+                                    <label for="rEmail">Email</label>
+                                    <input type="email" id="rEmail" placeholder="name@example.com" autocomplete="email">
+                                    <p class="err"></p>
+                                </div>
+                                <div class="field">
+                                    <label for="rPass">Password</label>
+                                    <div class="pass">
+                                        <input type="password" id="rPass" placeholder="At least 8 characters" autocomplete="new-password">
+                                        <button type="button" class="eye" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                                    </div>
+                                    <!-- قوة كلمة السر -->
+                                    <div class="strength"><span></span><span></span><span></span><span></span></div>
+                                    <p class="err"></p>
+                                </div>
+                                <label class="check a3"><input type="checkbox" id="rTerms"><span class="box"></span> I agree to the terms and privacy policy</label>
+                                <p class="err terms"></p>
+                                <button type="submit" class="a4"><i class="fa-solid fa-user-plus"></i> Create account</button>
+                                <p class="msg" aria-live="polite"></p>
+                            </form>
+                            <div class="d3"><span></span><p>or continue with</p><span></span></div>
+                            <div class="d4">
+                                <button type="button"><i class="fa-brands fa-google"></i> Google</button>
+                                <button type="button"><i class="fa-brands fa-apple"></i> Apple</button>
+                            </div>
+                            <p class="d5"><i class="fa-solid fa-circle-info"></i> Demo only — accounts are saved in this browser, not on a server.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end access -->
+
+            <!-- start finder -->
+            <div class="finder" id="finder" aria-hidden="true">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="finderInput" placeholder="Search a scent, a note or a family" aria-label="Search perfumes" autocomplete="off">
+                            <button type="button" class="close" id="finderClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="div2" id="finderPopular">
+                            <p class="p1">Popular searches</p>
+                            <div class="a1">
+                                <button type="button">Oud</button>
+                                <button type="button">Rose</button>
+                                <button type="button">Vanilla</button>
+                                <button type="button">Amber</button>
+                                <button type="button">Fresh</button>
+                            </div>
+                        </div>
+                        <div class="div3" id="finderResults"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- end finder -->
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <div class="m1">
+                                <a href="index.html" class="p0">AMBER<span>A</span></a>
+                                <p class="p1">Luxury fragrances handcrafted in small batches, made to be remembered.</p>
+                                <div class="p2">
+                                    <a href="https://instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="https://facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                    <a href="https://tiktok.com/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                                    <a href="https://pinterest.com/" target="_blank" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                                </div>
+                            </div>
+                            <div class="m2">
+                                <div class="p1">
+                                    <p class="s1">Shop</p>
+                                    <a href="shop.html">All perfumes</a>
+                                    <a href="shop.html?for=her">For her</a>
+                                    <a href="shop.html?for=him">For him</a>
+                                    <a href="shop.html">Gift sets</a>
+                                </div>
+                                <div class="p2">
+                                    <p class="s1">Ambera</p>
+                                    <a href="story.html">Our story</a>
+                                    <a href="story.html#process">Journal</a>
+                                    <a href="contact.html">Stores</a>
+                                    <a href="contact.html">Careers</a>
+                                </div>
+                                <div class="p3">
+                                    <p class="s1">Help</p>
+                                    <a href="contact.html">Contact us</a>
+                                    <a href="contact.html#faq">Shipping</a>
+                                    <a href="contact.html#faq">Returns</a>
+                                    <a href="contact.html#faq">FAQ</a>
+                                </div>
+                                <div class="p4">
+                                    <p class="s1">Contact</p>
+                                    <a href="mailto:hello@ambera.com">hello@ambera.com</a>
+                                    <a href="tel:+15550142290">+1 (555) 014-2290</a>
+                                    <p>Mon – Sat, 9am – 6pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="div2">
+                            <p class="m1">&copy; <span id="year">2026</span> Ambera. All rights reserved.</p>
+                            <div class="m2">
+                                <i class="fa-brands fa-cc-visa"></i>
+                                <i class="fa-brands fa-cc-mastercard"></i>
+                                <i class="fa-brands fa-cc-paypal"></i>
+                                <i class="fa-brands fa-cc-apple-pay"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+
+
+
+
+        <!-- ملف الجافا سكريبت الأساسي للموقع -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 للأجزاء التفاعلية مثل القوائم والنوافذ -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- بيانات المنتجات -->
+        <script src="js/products.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+    </body>
+</html>
