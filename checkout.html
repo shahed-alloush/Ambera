@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Checkout </title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                try {
+                    var t = localStorage.getItem('theme');
+                    if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                    document.documentElement.setAttribute('data-theme', t);
+                    document.documentElement.setAttribute('data-bs-theme', t);
+                } catch (e) {}
+            })();
+        </script>
+        <link rel="stylesheet" href="css/all.min.css"/>
+        <link rel="stylesheet" href="css/brands.min.css"/>
+        <link rel="stylesheet" href="css/fontawesome.min.css"/>
+        <!--  استدعاء ملف البوتوستراب  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/logo-mark.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <main>
+            <!-- start topbar -->
+            <div class="topbar">
+                <i class="fa-solid fa-truck-fast"></i>
+                <p>Free worldwide shipping on orders over <span>$80</span></p>
+            </div>
+            <!-- end topbar -->
+            <!-- start nav -->
+            <header id="siteHeader">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container">
+                        <a class="navbar-brand" href="index.html">AMBER<span>A</span></a>
+                        <!-- أيقونات الموبايل (تظهر بس بالشاشات الصغيرة) -->
+                        <div class="mobile">
+                            <button type="button" class="btn1 openSearch" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            <button type="button" class="btn btn2" aria-label="Switch to dark mode"><i class="fa-regular fa-moon"></i></button>
+                            <a href="cart.html" class="cart" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="count">2</span></a>
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                        </div>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="index.html">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="shop.html">Shop</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="shop.html#filters">Collections</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="story.html">Our story</a>
+                                </li>
+                            </ul>
+                            <div class="icons">
+                                <button type="button" class="btn btn1 openSearch" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                <a href="wishlist.html" class="btn btn1 wish" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="count empty">0</span></a>
+                                <a href="login.html" class="btn btn1" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+                                <button type="button" class="btn btn2" aria-label="Switch to dark mode"><i class="fa-regular fa-moon"></i></button>
+                                <a href="cart.html" class="btn btn3 cart" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="count">2</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+            <!-- end nav -->
+            <!-- start head -->
+            <section class="head">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <div class="d1">
+                                <a href="index.html">Home</a>
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <a href="cart.html">Cart</a>
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <p>Checkout</p>
+                            </div>
+                            <h1 class="d2">Secure <span class="gold">checkout</span></h1>
+                        </div>
+                        <!-- خطوات الشراء -->
+                        <div class="div2">
+                            <div class="m1 done">
+                                <p class="a1"><i class="fa-solid fa-check"></i></p>
+                                <p class="a2">Cart</p>
+                            </div>
+                            <div class="line"></div>
+                            <div class="m2 active">
+                                <p class="a1">2</p>
+                                <p class="a2">Checkout</p>
+                            </div>
+                            <div class="line"></div>
+                            <div class="m3">
+                                <p class="a1">3</p>
+                                <p class="a2">Done</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end head -->
+            <!-- start pay -->
+            <section class="pay">
+                <div class="container">
+                    <div class="all" id="payFull">
+                        <form class="div1" id="checkoutForm" novalidate>
+                            <!-- الخطوة 1: العنوان -->
+                            <div class="step open" data-step="1">
+                                <div class="d1">
+                                    <p class="a1">1</p>
+                                    <p class="a2">Contact and address</p>
+                                    <p class="a3" data-summary></p>
+                                    <button type="button" class="a4 edit">Edit</button>
+                                </div>
+                                <div class="d2">
+                                    <div class="inner">
+                                        <div class="row1">
+                                            <div class="field full">
+                                                <label for="fEmail">Email</label>
+                                                <input type="email" id="fEmail" name="email" placeholder="name@example.com" autocomplete="email" required>
+                                                <p class="err"></p>
+                                            </div>
+                                            <div class="field">
+                                                <label for="fFirst">First name</label>
+                                                <input type="text" id="fFirst" name="first" placeholder="Lina" autocomplete="given-name" required>
+                                                <p class="err"></p>
+                                            </div>
+                                            <div class="field">
+                                                <label for="fLast">Last name</label>
+                                                <input type="text" id="fLast" name="last" placeholder="Haddad" autocomplete="family-name" required>
+                                                <p class="err"></p>
+                                            </div>
+                                            <div class="field full">
+                                                <label for="fAddress">Address</label>
+                                                <input type="text" id="fAddress" name="address" placeholder="Street, building, apartment" autocomplete="street-address" required>
+                                                <p class="err"></p>
+                                            </div>
+                                            <div class="field">
+                                                <label for="fCity">City</label>
+                                                <input type="text" id="fCity" name="city" placeholder="Amman" autocomplete="address-level2" required>
+                                                <p class="err"></p>
+                                            </div>
+                                            <div class="field">
+                                                <label for="fCountry">Country</label>
+                                                <select id="fCountry" name="country" autocomplete="country-name" required>
+                                                    <option value="">Choose a country</option>
+                                                    <option>Palestine</option>
+                                                    <option>Jordan</option>
+                                                    <option>United Arab Emirates</option>
+                                                    <option>Saudi Arabia</option>
+                                                    <option>Egypt</option>
+                                                    <option>United Kingdom</option>
+                                                    <option>United States</option>
+                                                </select>
+                                                <p class="err"></p>
+                                            </div>
+                                            <div class="field full">
+                                                <label for="fPhone">Phone</label>
+                                                <input type="tel" id="fPhone" name="phone" placeholder="+970 59 000 0000" autocomplete="tel" required>
+                                                <p class="err"></p>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="next" data-next="2">Continue to shipping <i class="fa-solid fa-arrow-right-long"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- الخطوة 2: الشحن -->
+                            <div class="step" data-step="2">
+                                <div class="d1">
+                                    <p class="a1">2</p>
+                                    <p class="a2">Shipping method</p>
+                                    <p class="a3" data-summary></p>
+                                    <button type="button" class="a4 edit">Edit</button>
+                                </div>
+                                <div class="d2">
+                                    <div class="inner">
+                                        <div class="row2">
+                                            <label class="option">
+                                                <input type="radio" name="ship" value="standard" checked>
+                                                <span class="dot"></span>
+                                                <i class="fa-solid fa-truck-fast"></i>
+                                                <span class="txt"><span class="s1">Standard</span><span class="s2">3 to 7 business days</span></span>
+                                                <span class="price" id="stdPrice">Free</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="ship" value="express">
+                                                <span class="dot"></span>
+                                                <i class="fa-solid fa-bolt"></i>
+                                                <span class="txt"><span class="s1">Express</span><span class="s2">1 to 2 business days</span></span>
+                                                <span class="price">$15</span>
+                                            </label>
+                                        </div>
+                                        <button type="button" class="next" data-next="3">Continue to payment <i class="fa-solid fa-arrow-right-long"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- الخطوة 3: الدفع -->
+                            <div class="step" data-step="3">
+                                <div class="d1">
+                                    <p class="a1">3</p>
+                                    <p class="a2">Payment</p>
+                                    <p class="a3" data-summary></p>
+                                    <button type="button" class="a4 edit">Edit</button>
+                                </div>
+                                <div class="d2">
+                                    <div class="inner">
+                                        <div class="tabs" role="tablist">
+                                            <button type="button" class="active" data-method="card" role="tab" aria-selected="true"><i class="fa-regular fa-credit-card"></i> Card</button>
+                                            <button type="button" data-method="paypal" role="tab" aria-selected="false"><i class="fa-brands fa-paypal"></i> PayPal</button>
+                                            <button type="button" data-method="cash" role="tab" aria-selected="false"><i class="fa-solid fa-money-bill-wave"></i> Cash on delivery</button>
+                                        </div>
+                                        <!-- البطاقة -->
+                                        <div class="method show" data-panel="card">
+                                            <!-- معاينة البطاقة -->
+                                            <div class="preview">
+                                                <div class="flip" id="cardFlip">
+                                                    <div class="front">
+                                                        <div class="b1">
+                                                            <p class="logo">AMBER<span>A</span></p>
+                                                            <i class="fa-brands fa-cc-visa" id="cardBrand"></i>
+                                                        </div>
+                                                        <div class="chip"></div>
+                                                        <p class="b2" id="cardNumberView">•••• •••• •••• ••••</p>
+                                                        <div class="b3">
+                                                            <div><p class="s1">Card holder</p><p class="s2" id="cardNameView">YOUR NAME</p></div>
+                                                            <div><p class="s1">Expires</p><p class="s2" id="cardExpView">MM/YY</p></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="back">
+                                                        <div class="strip"></div>
+                                                        <div class="sign"><p id="cardCvcView">•••</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row1">
+                                                <div class="field full">
+                                                    <label for="fCard">Card number</label>
+                                                    <input type="text" id="fCard" name="card" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="off" maxlength="19">
+                                                    <p class="err"></p>
+                                                </div>
+                                                <div class="field full">
+                                                    <label for="fCardName">Name on card</label>
+                                                    <input type="text" id="fCardName" name="cardName" placeholder="Lina Haddad" autocomplete="off">
+                                                    <p class="err"></p>
+                                                </div>
+                                                <div class="field">
+                                                    <label for="fExp">Expiry</label>
+                                                    <input type="text" id="fExp" name="exp" inputmode="numeric" placeholder="MM/YY" maxlength="5" autocomplete="off">
+                                                    <p class="err"></p>
+                                                </div>
+                                                <div class="field">
+                                                    <label for="fCvc">CVC</label>
+                                                    <input type="text" id="fCvc" name="cvc" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="off">
+                                                    <p class="err"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="method" data-panel="paypal">
+                                            <div class="note"><i class="fa-brands fa-paypal"></i><p>You'll be redirected to PayPal to finish your payment safely.</p></div>
+                                        </div>
+                                        <div class="method" data-panel="cash">
+                                            <div class="note"><i class="fa-solid fa-money-bill-wave"></i><p>Pay in cash when your order arrives. Please have the exact amount ready.</p></div>
+                                        </div>
+                                        <p class="demo"><i class="fa-solid fa-circle-info"></i> This is a portfolio demo store. No real payment is made and no card details are saved.</p>
+                                        <button type="submit" class="next place" id="placeOrder"><i class="fa-solid fa-lock"></i> Place order · <span id="placeTotal">$0</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <!-- ملخص الطلب -->
+                        <aside class="div2">
+                            <div class="d0">
+                                <p class="a1">Your order</p>
+                                <a href="cart.html" class="a2">Edit cart</a>
+                            </div>
+                            <div class="d1" id="miniItems"></div>
+                            <div class="d2">
+                                <div class="a1"><p>Subtotal</p><p id="coSubtotal">$0</p></div>
+                                <div class="a2" id="coDiscountRow"><p>Discount <span id="coCode"></span></p><p id="coDiscount">−$0</p></div>
+                                <div class="a3"><p>Shipping</p><p id="coShipping">Free</p></div>
+                                <div class="a4" id="coGiftRow"><p><i class="fa-solid fa-gift"></i> Gift wrap</p><p>Free</p></div>
+                            </div>
+                            <div class="d3">
+                                <p>Total</p>
+                                <p id="coTotal">$0</p>
+                            </div>
+                        </aside>
+                    </div>
+                    <!-- لو السلة فاضية -->
+                    <div class="empty" id="payEmpty">
+                        <div class="a1">
+                            <img src="image/bottle-musk.svg" alt="">
+                            <div class="s1"></div>
+                        </div>
+                        <p class="a2">Nothing to check out yet</p>
+                        <p class="a3">Your cart is empty. Add a scent you love and come back here.</p>
+                        <a href="shop.html" class="a4">Explore the collection <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </div>
+            </section>
+            <!-- end pay -->
+
+            <!-- start finder -->
+            <div class="finder" id="finder" aria-hidden="true">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="finderInput" placeholder="Search a scent, a note or a family" aria-label="Search perfumes" autocomplete="off">
+                            <button type="button" class="close" id="finderClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="div2" id="finderPopular">
+                            <p class="p1">Popular searches</p>
+                            <div class="a1">
+                                <button type="button">Oud</button>
+                                <button type="button">Rose</button>
+                                <button type="button">Vanilla</button>
+                                <button type="button">Amber</button>
+                                <button type="button">Fresh</button>
+                            </div>
+                        </div>
+                        <div class="div3" id="finderResults"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- end finder -->
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <div class="m1">
+                                <a href="index.html" class="p0">AMBER<span>A</span></a>
+                                <p class="p1">Luxury fragrances handcrafted in small batches, made to be remembered.</p>
+                                <div class="p2">
+                                    <a href="https://instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="https://facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                    <a href="https://tiktok.com/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                                    <a href="https://pinterest.com/" target="_blank" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                                </div>
+                            </div>
+                            <div class="m2">
+                                <div class="p1">
+                                    <p class="s1">Shop</p>
+                                    <a href="shop.html">All perfumes</a>
+                                    <a href="shop.html?for=her">For her</a>
+                                    <a href="shop.html?for=him">For him</a>
+                                    <a href="shop.html">Gift sets</a>
+                                </div>
+                                <div class="p2">
+                                    <p class="s1">Ambera</p>
+                                    <a href="story.html">Our story</a>
+                                    <a href="story.html#process">Journal</a>
+                                    <a href="contact.html">Stores</a>
+                                    <a href="contact.html">Careers</a>
+                                </div>
+                                <div class="p3">
+                                    <p class="s1">Help</p>
+                                    <a href="contact.html">Contact us</a>
+                                    <a href="contact.html#faq">Shipping</a>
+                                    <a href="contact.html#faq">Returns</a>
+                                    <a href="contact.html#faq">FAQ</a>
+                                </div>
+                                <div class="p4">
+                                    <p class="s1">Contact</p>
+                                    <a href="mailto:hello@ambera.com">hello@ambera.com</a>
+                                    <a href="tel:+15550142290">+1 (555) 014-2290</a>
+                                    <p>Mon – Sat, 9am – 6pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="div2">
+                            <p class="m1">&copy; <span id="year">2026</span> Ambera. All rights reserved.</p>
+                            <div class="m2">
+                                <i class="fa-brands fa-cc-visa"></i>
+                                <i class="fa-brands fa-cc-mastercard"></i>
+                                <i class="fa-brands fa-cc-paypal"></i>
+                                <i class="fa-brands fa-cc-apple-pay"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+
+
+
+
+        <!-- ملف الجافا سكريبت الأساسي للموقع -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 للأجزاء التفاعلية مثل القوائم والنوافذ -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- بيانات المنتجات -->
+        <script src="js/products.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+    </body>
+</html>
