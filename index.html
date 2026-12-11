@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ambera | Luxury Perfumes</title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                try {
+                    var t = localStorage.getItem('theme');
+                    if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                    document.documentElement.setAttribute('data-theme', t);
+                    document.documentElement.setAttribute('data-bs-theme', t);
+                } catch (e) {}
+            })();
+        </script>
+        <link rel="stylesheet" href="css/all.min.css"/>
+        <link rel="stylesheet" href="css/brands.min.css"/>
+        <link rel="stylesheet" href="css/fontawesome.min.css"/>
+        <!--  استدعاء ملف البوتوستراب  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/logo-mark.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <main>
+            <!-- start topbar -->
+            <div class="topbar">
+                <i class="fa-solid fa-truck-fast"></i>
+                <p>Free worldwide shipping on orders over <span>$80</span></p>
+            </div>
+            <!-- end topbar -->
+            <!-- start nav -->
+            <header id="siteHeader">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container">
+                        <a class="navbar-brand" href="index.html">AMBER<span>A</span></a>
+                        <!-- أيقونات الموبايل (تظهر بس بالشاشات الصغيرة) -->
+                        <div class="mobile">
+                            <button type="button" class="btn1 openSearch" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            <button type="button" class="btn btn2" aria-label="Switch to dark mode"><i class="fa-regular fa-moon"></i></button>
+                            <a href="cart.html" class="cart" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="count">2</span></a>
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                        </div>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="shop.html">Shop</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="shop.html#filters">Collections</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="story.html">Our story</a>
+                                </li>
+                            </ul>
+                            <div class="icons">
+                                <button type="button" class="btn btn1 openSearch" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                <a href="wishlist.html" class="btn btn1 wish" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="count empty">0</span></a>
+                                <a href="login.html" class="btn btn1" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+                                <button type="button" class="btn btn2" aria-label="Switch to dark mode"><i class="fa-regular fa-moon"></i></button>
+                                <a href="cart.html" class="btn btn3 cart" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="count">2</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+            <!-- end nav -->
+            <!-- start hero -->
+            <section class="hero" data-scent="noir">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <p class="d1">New collection · 2026</p>
+                            <h1 class="d2">Scents that tell <span class="gold">your story</span></h1>
+                            <p class="d3">Handcrafted fragrances made with rare oud, warm amber and fresh rose — designed to stay with you from morning to night.</p>
+                            <div class="d4">
+                                <a href="shop.html" class="a1">Shop now <i class="fa-solid fa-arrow-right-long"></i></a>
+                                <a href="#families" class="a2">Find your scent</a>
+                            </div>
+                            <div class="d5">
+                                <div class="a1">
+                                    <p class="p1">12k+</p>
+                                    <p class="p2">Happy customers</p>
+                                </div>
+                                <div class="a2">
+                                    <p class="p1">4.9</p>
+                                    <p class="p2">Average rating</p>
+                                </div>
+                                <div class="a3">
+                                    <p class="p1">95</p>
+                                    <p class="p2">Unique scents</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="div2" id="heroArt">
+                            <!-- الطبقة الخلفية: القوس والدائرة -->
+                            <div class="layer" data-depth="12">
+                                <div class="d1"></div>
+                                <div class="d2"></div>
+                            </div>
+                            <!-- رذاذ العطر (جزيئات متحركة) -->
+                            <canvas class="mist" id="mist"></canvas>
+                            <!-- الطبقة الوسطى: الزجاجات -->
+                            <div class="layer" data-depth="26">
+                                <div class="bottle b1">
+                                    <img src="image/bottle-noir.svg" alt="Oud Noir perfume bottle" id="heroBottle">
+                                </div>
+                                <div class="bottle b2">
+                                    <img src="image/bottle-amber-round.svg" alt="Amber Dusk perfume bottle" id="heroBottle2">
+                                </div>
+                            </div>
+                            <!-- الطبقة الأمامية: الكروت -->
+                            <div class="layer" data-depth="40">
+                                <div class="d3">
+                                    <div class="a1"><i class="fa-solid fa-bag-shopping"></i></div>
+                                    <div class="a2">
+                                        <p class="p1" id="scentName">Oud Noir</p>
+                                        <p class="p2" id="scentPrice">Best seller · $120</p>
+                                    </div>
+                                </div>
+                                <div class="d4">
+                                    <p class="p1">Key notes</p>
+                                    <div class="a1" id="scentNotes">
+                                        <span>Oud</span>
+                                        <span>Amber</span>
+                                        <span>Vanilla</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- اختيار الريحة -->
+                            <div class="d5" id="scentPicker">
+                                <button type="button" class="b1 active" data-scent="noir" aria-label="Oud Noir"><span></span></button>
+                                <button type="button" class="b2" data-scent="rose" aria-label="Rose Velvet"><span></span></button>
+                                <button type="button" class="b3" data-scent="amber" aria-label="Amber Dusk"><span></span></button>
+                                <button type="button" class="b4" data-scent="fresh" aria-label="Fig Breeze"><span></span></button>
+                                <p class="p1">Tap a scent</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end hero -->
+            <!-- start perks -->
+            <section class="perks">
+                <div class="container">
+                    <div class="all">
+                        <div class="m1 reveal">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <div>
+                                <p class="p1">Free shipping</p>
+                                <p class="p2">On orders over $80</p>
+                            </div>
+                        </div>
+                        <div class="m2 reveal">
+                            <i class="fa-solid fa-leaf"></i>
+                            <div>
+                                <p class="p1">Natural ingredients</p>
+                                <p class="p2">Ethically sourced oils</p>
+                            </div>
+                        </div>
+                        <div class="m3 reveal">
+                            <i class="fa-solid fa-gift"></i>
+                            <div>
+                                <p class="p1">Free gift wrap</p>
+                                <p class="p2">With every order</p>
+                            </div>
+                        </div>
+                        <div class="m4 reveal">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div>
+                                <p class="p1">Secure payment</p>
+                                <p class="p2">100% protected checkout</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end perks -->
+            <!-- start families -->
+            <section class="families" id="families">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1 reveal">
+                            <div class="m1">
+                                <p class="p1">Shop by family</p>
+                                <p class="p2">Find the scent that<br>feels like you</p>
+                            </div>
+                            <a href="shop.html" class="m2">All collections <i class="fa-solid fa-arrow-right-long"></i></a>
+                        </div>
+                        <div class="div2">
+                            <div class="m1 reveal" data-scent="noir">
+                                <img src="image/bottle-noir-round.svg" alt="Woody scents">
+                                <div class="a1">
+                                    <p class="p1">Woody</p>
+                                    <p class="p2">Oud, cedar, sandalwood</p>
+                                    <a href="shop.html?family=woody" class="p3">24 scents <i class="fa-solid fa-arrow-right-long"></i></a>
+                                </div>
+                            </div>
+                            <div class="m2 reveal" data-scent="rose">
+                                <img src="image/bottle-rose.svg" alt="Floral scents">
+                                <div class="a1">
+                                    <p class="p1">Floral</p>
+                                    <p class="p2">Rose, jasmine, iris</p>
+                                    <a href="shop.html?family=floral" class="p3">32 scents <i class="fa-solid fa-arrow-right-long"></i></a>
+                                </div>
+                            </div>
+                            <div class="m3 reveal" data-scent="amber">
+                                <img src="image/bottle-amber-round.svg" alt="Oriental scents">
+                                <div class="a1">
+                                    <p class="p1">Oriental</p>
+                                    <p class="p2">Amber, vanilla, spice</p>
+                                    <a href="shop.html?family=oriental" class="p3">18 scents <i class="fa-solid fa-arrow-right-long"></i></a>
+                                </div>
+                            </div>
+                            <div class="m4 reveal" data-scent="fresh">
+                                <img src="image/bottle-fresh-round.svg" alt="Fresh scents">
+                                <div class="a1">
+                                    <p class="p1">Fresh</p>
+                                    <p class="p2">Citrus, fig, green tea</p>
+                                    <a href="shop.html?family=fresh" class="p3">21 scents <i class="fa-solid fa-arrow-right-long"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end families -->
+            <!-- start best -->
+            <section class="best" id="best">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1 reveal">
+                            <div class="m1">
+                                <p class="p1">Best sellers</p>
+                                <p class="p2">Loved by our customers</p>
+                            </div>
+                            <div class="m2">
+                                <button type="button" class="b1 active" data-filter="all">All</button>
+                                <button type="button" class="b2" data-filter="her">For her</button>
+                                <button type="button" class="b3" data-filter="him">For him</button>
+                                <button type="button" class="b4" data-filter="unisex">Unisex</button>
+                            </div>
+                        </div>
+                        <div class="div2">
+                            <div class="m1 reveal" data-gender="unisex" data-id="oud-noir">
+                                <div class="a1">
+                                    <p class="s1">Best seller</p>
+                                    <button type="button" class="s2" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                                    <a href="product.html?id=oud-noir"><img src="image/bottle-noir.svg" alt="Oud Noir"></a>
+                                </div>
+                                <div class="a2">
+                                    <p class="s1">Woody · Oriental</p>
+                                    <a href="product.html?id=oud-noir" class="s2">Oud Noir</a>
+                                    <div class="s3">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        <p>4.9 (214)</p>
+                                    </div>
+                                    <div class="s4">
+                                        <p>$120 <span class="ml">/ 50ml</span></p>
+                                        <button type="button" class="add" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m2 reveal" data-gender="her" data-id="rose-velvet">
+                                <div class="a1">
+                                    <button type="button" class="s2" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                                    <a href="product.html?id=rose-velvet"><img src="image/bottle-rose.svg" alt="Rose Velvet"></a>
+                                </div>
+                                <div class="a2">
+                                    <p class="s1">Floral</p>
+                                    <a href="product.html?id=rose-velvet" class="s2">Rose Velvet</a>
+                                    <div class="s3">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        <p>4.8 (168)</p>
+                                    </div>
+                                    <div class="s4">
+                                        <p>$95 <span class="ml">/ 50ml</span></p>
+                                        <button type="button" class="add" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m3 reveal" data-gender="her" data-id="amber-dusk">
+                                <div class="a1">
+                                    <p class="s1 sale">-20%</p>
+                                    <button type="button" class="s2" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                                    <a href="product.html?id=amber-dusk"><img src="image/bottle-amber.svg" alt="Amber Dusk"></a>
+                                </div>
+                                <div class="a2">
+                                    <p class="s1">Oriental · Warm</p>
+                                    <a href="product.html?id=amber-dusk" class="s2">Amber Dusk</a>
+                                    <div class="s3">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        <p>4.9 (302)</p>
+                                    </div>
+                                    <div class="s4">
+                                        <p>$110 <span class="old">$135</span> <span class="ml">/ 50ml</span></p>
+                                        <button type="button" class="add" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m4 reveal" data-gender="him" data-id="fig-breeze">
+                                <div class="a1">
+                                    <p class="s1 sale">New</p>
+                                    <button type="button" class="s2" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                                    <a href="product.html?id=fig-breeze"><img src="image/bottle-fresh.svg" alt="Fig Breeze"></a>
+                                </div>
+                                <div class="a2">
+                                    <p class="s1">Fresh · Green</p>
+                                    <a href="product.html?id=fig-breeze" class="s2">Fig Breeze</a>
+                                    <div class="s3">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        <p>4.7 (96)</p>
+                                    </div>
+                                    <div class="s4">
+                                        <p>$85 <span class="ml">/ 50ml</span></p>
+                                        <button type="button" class="add" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end best -->
+            <!-- start story -->
+            <section class="story" id="story">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1 reveal">
+                            <div class="d1"></div>
+                            <img src="image/bottle-vanilla.svg" alt="Vanilla perfume bottle" class="img1">
+                            <img src="image/bottle-rose-square.svg" alt="Rose perfume bottle" class="img2">
+                            <div class="d2">
+                                <p class="p1">15+</p>
+                                <p class="p2">Years of craft</p>
+                            </div>
+                        </div>
+                        <div class="div2 reveal">
+                            <p class="d1">Our story</p>
+                            <h2 class="d2">Crafted slowly, <span>worn</span><br>for a lifetime</h2>
+                            <p class="d3">Every Ambera fragrance starts with a memory. Our perfumers blend each scent by hand in small batches, letting it rest for weeks until every note is in balance.</p>
+                            <div class="d4">
+                                <div class="a1">
+                                    <i class="fa-solid fa-leaf"></i>
+                                    <div>
+                                        <p class="s1">Pure natural oils</p>
+                                        <p class="s2">No harsh chemicals, only carefully chosen ingredients.</p>
+                                    </div>
+                                </div>
+                                <div class="a2">
+                                    <i class="fa-regular fa-clock"></i>
+                                    <div>
+                                        <p class="s1">Lasts up to 12 hours</p>
+                                        <p class="s2">High concentration extrait de parfum.</p>
+                                    </div>
+                                </div>
+                                <div class="a3">
+                                    <i class="fa-solid fa-paw"></i>
+                                    <div>
+                                        <p class="s1">Cruelty free</p>
+                                        <p class="s2">Never tested on animals.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="story.html" class="d5">Read our story <i class="fa-solid fa-arrow-right-long"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end story -->
+            <!-- start reviews -->
+            <section class="reviews">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1 reveal">
+                            <p class="p1">Reviews</p>
+                            <p class="p2">What our customers say</p>
+                        </div>
+                        <div class="div2">
+                            <div class="m1 reveal">
+                                <div class="a1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                <p class="a2">“The scent lasts the whole day and I get compliments every time. The bottle looks beautiful on my shelf too.”</p>
+                                <div class="a3"></div>
+                                <div class="a4">
+                                    <p class="s1">L</p>
+                                    <div>
+                                        <p class="s2">Lina M.</p>
+                                        <p class="s3">Dubai · Bought Oud Noir</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m2 reveal">
+                                <div class="a1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                <p class="a2">“Warm, soft and not too sweet. It's become my signature scent for evenings. Fast delivery and lovely packaging.”</p>
+                                <div class="a3"></div>
+                                <div class="a4">
+                                    <p class="s1">O</p>
+                                    <div>
+                                        <p class="s2">Omar K.</p>
+                                        <p class="s3">Amman · Bought Amber Dusk</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m3 reveal">
+                                <div class="a1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                <p class="a2">“Finally a rose perfume that feels modern. Light in the morning and deeper by night. Already ordered a second bottle.”</p>
+                                <div class="a3"></div>
+                                <div class="a4">
+                                    <p class="s1">S</p>
+                                    <div>
+                                        <p class="s2">Sara A.</p>
+                                        <p class="s3">London · Bought Rose Velvet</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end reviews -->
+            <!-- start news -->
+            <section class="news">
+                <div class="container">
+                    <div class="all">
+                        <div class="d0"></div>
+                        <div class="div1 reveal">
+                            <p class="p1">Get 10% off your first order</p>
+                            <p class="p2">Join our list for early access to new scents, private offers and fragrance tips.</p>
+                        </div>
+                        <div class="div2">
+                            <form class="m1" id="newsletterForm" novalidate>
+                                <i class="fa-regular fa-envelope"></i>
+                                <input type="email" placeholder="Your email address" aria-label="Email address">
+                                <button type="submit">Subscribe</button>
+                            </form>
+                            <p class="m2" id="newsletterMsg" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end news -->
+            <!-- start finder -->
+            <div class="finder" id="finder" aria-hidden="true">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="finderInput" placeholder="Search a scent, a note or a family" aria-label="Search perfumes" autocomplete="off">
+                            <button type="button" class="close" id="finderClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="div2" id="finderPopular">
+                            <p class="p1">Popular searches</p>
+                            <div class="a1">
+                                <button type="button">Oud</button>
+                                <button type="button">Rose</button>
+                                <button type="button">Vanilla</button>
+                                <button type="button">Amber</button>
+                                <button type="button">Fresh</button>
+                            </div>
+                        </div>
+                        <div class="div3" id="finderResults"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- end finder -->
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <div class="m1">
+                                <a href="index.html" class="p0">AMBER<span>A</span></a>
+                                <p class="p1">Luxury fragrances handcrafted in small batches, made to be remembered.</p>
+                                <div class="p2">
+                                    <a href="https://instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="https://facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                    <a href="https://tiktok.com/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                                    <a href="https://pinterest.com/" target="_blank" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                                </div>
+                            </div>
+                            <div class="m2">
+                                <div class="p1">
+                                    <p class="s1">Shop</p>
+                                    <a href="shop.html">All perfumes</a>
+                                    <a href="shop.html?for=her">For her</a>
+                                    <a href="shop.html?for=him">For him</a>
+                                    <a href="shop.html">Gift sets</a>
+                                </div>
+                                <div class="p2">
+                                    <p class="s1">Ambera</p>
+                                    <a href="story.html">Our story</a>
+                                    <a href="story.html#process">Journal</a>
+                                    <a href="contact.html">Stores</a>
+                                    <a href="contact.html">Careers</a>
+                                </div>
+                                <div class="p3">
+                                    <p class="s1">Help</p>
+                                    <a href="contact.html">Contact us</a>
+                                    <a href="contact.html#faq">Shipping</a>
+                                    <a href="contact.html#faq">Returns</a>
+                                    <a href="contact.html#faq">FAQ</a>
+                                </div>
+                                <div class="p4">
+                                    <p class="s1">Contact</p>
+                                    <a href="mailto:hello@ambera.com">hello@ambera.com</a>
+                                    <a href="tel:+15550142290">+1 (555) 014-2290</a>
+                                    <p>Mon – Sat, 9am – 6pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="div2">
+                            <p class="m1">&copy; <span id="year">2026</span> Ambera. All rights reserved.</p>
+                            <div class="m2">
+                                <i class="fa-brands fa-cc-visa"></i>
+                                <i class="fa-brands fa-cc-mastercard"></i>
+                                <i class="fa-brands fa-cc-paypal"></i>
+                                <i class="fa-brands fa-cc-apple-pay"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+
+
+
+
+        <!-- ملف الجافا سكريبت الأساسي للموقع -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 للأجزاء التفاعلية مثل القوائم والنوافذ -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- بيانات المنتجات -->
+        <script src="js/products.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+    </body>
+</html>
