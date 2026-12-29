@@ -6801,7 +6801,7 @@ html[data-theme="dark"] {
         &.scrolled { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
         nav .container {
             .navbar-brand { color: $d-text; }
-            .navbar-toggler-icon { filter: invert(1); }
+            .navbar-toggler-icon { filter: none; }
             .mobile {
                 .btn1, .btn2, .cart { color: $d-text; }
                 .btn2 i { color: #FBBF24; } // شمس صفراء
