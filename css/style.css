@@ -8097,7 +8097,7 @@ html[data-theme=dark] header nav .container .navbar-brand {
   color: #F3EDE4;
 }
 html[data-theme=dark] header nav .container .navbar-toggler-icon {
-  filter: invert(1);
+  filter: none;
 }
 html[data-theme=dark] header nav .container .mobile .btn1, html[data-theme=dark] header nav .container .mobile .btn2, html[data-theme=dark] header nav .container .mobile .cart {
   color: #F3EDE4;
